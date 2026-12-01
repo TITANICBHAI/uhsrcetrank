@@ -5,7 +5,7 @@
     "data/msc-nursing-allotments-2026-27.json";
   var expectedRound = document.body.getAttribute("data-allotment-round") || "Round 1";
   var courseField = document.body.getAttribute("data-allotted-course-field") || "course";
-  var isRound2 = expectedRound === "Round 2";
+  var hasPreviousRound = expectedRound !== "Round 1";
   var pageSizeOptions = [25, 50, 100];
   var records = [];
   var recordsByCourse = new Map();
@@ -63,7 +63,7 @@
   }
 
   function getCategory(record) {
-    return isRound2 ? record.allottedCategory : record.category;
+    return hasPreviousRound ? record.allottedCategory : record.category;
   }
 
   function renderCategoryFilter(courseRecords) {
@@ -131,7 +131,7 @@
   }
 
   function renderRecordRow(record) {
-    if (isRound2) {
+    if (hasPreviousRound) {
       return "<tr>" +
         '<td class="serial-cell">' + escapeHtml(record.serialNo) + "</td>" +
         "<td><span class=\"candidate-name\">" + escapeHtml(record.candidateName) + "</span>" +
@@ -159,22 +159,22 @@
   }
 
   function renderRecordCard(record) {
-    if (isRound2) {
-      var round2Details = [
+    if (hasPreviousRound) {
+      var previousRoundDetails = [
         ["Allotted course", record.allottedCourse],
         ["Previous institute", record.previousInstitute],
         ["Previous course", record.previousCourse],
         ["Previous category", record.previousCategory],
         ["Previous remark", record.previousRemark],
-        ["Round 2 institute", record.allottedInstitute],
+        [expectedRound + " institute", record.allottedInstitute],
         ["Allotted category", record.allottedCategory],
-        ["Round 2 remark", record.remark]
+        [expectedRound + " remark", record.remark]
       ];
       return '<article class="record-card">' +
         '<div class="record-top"><div><span class="candidate-name">' + escapeHtml(record.candidateName) + "</span>" +
         '<span class="candidate-sub">Sr. No. ' + escapeHtml(record.serialNo) + " · Roll no. " + escapeHtml(record.rollNo) + "</span></div>" +
         '<span class="record-score">CET ' + escapeHtml(record.cetScore) + "</span></div>" +
-        '<dl class="record-meta round2-record-meta">' + round2Details.map(function (item) {
+        '<dl class="record-meta round2-record-meta">' + previousRoundDetails.map(function (item) {
           return "<div><dt>" + escapeHtml(item[0]) + "</dt><dd>" +
             escapeHtml(visibleValue(item[1])) + "</dd></div>";
         }).join("") + "</dl></article>";

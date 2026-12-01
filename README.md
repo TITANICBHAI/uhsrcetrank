@@ -7,7 +7,7 @@ This repository intentionally does **not** claim affiliation with UHSR, the Depa
 ## Stack
 
 - `frontend/` — plain HTML5, CSS3, and vanilla JavaScript; suitable for Cloudflare Pages
-- `frontend/nursing-allotments.html`, `frontend/nursing-round2-allotments.html`, `frontend/msc-nursing-allotments.html`, and `frontend/msc-nursing-round2-allotments.html` — college-based candidate browsers for the 2026–27 B.Sc. Nursing Round 1 and 2 and M.Sc. Nursing Round 1 and 2 lists; `frontend/msc-nursing-by-course.html` and `frontend/msc-nursing-round2-by-course.html` — M.Sc. Nursing course browsers ordered by CET score
+- `frontend/nursing-allotments.html`, `frontend/nursing-round2-allotments.html`, `frontend/msc-nursing-allotments.html`, and `frontend/msc-nursing-round2-allotments.html` — college-based candidate browsers for the 2026–27 B.Sc. Nursing Round 1 and 2 and M.Sc. Nursing Round 1 and 2 lists; `frontend/nursing-round3-allotments.html` and `frontend/msc-nursing-round3-allotments.html` — the matching Round 3 college browsers (B.Sc. shows qualifying % and date of birth like Round 1; M.Sc. hides them); `frontend/msc-nursing-by-course.html`, `frontend/msc-nursing-round2-by-course.html` and `frontend/msc-nursing-round3-by-course.html` — M.Sc. Nursing course browsers ordered by CET score
 - `backend/` — local-only Python 3.12 importer, validation system, and reusable ranking engine
 - `source/` — reviewed source Markdown, including filtered B.Sc. Nursing and M.Sc. Nursing allotment lists, and the generated ranked Markdown dataset
 - `frontend/data/` — combined UG Markdown datasets and static nursing allotment JSON files
@@ -88,3 +88,21 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 ```
 
 The extractor validates every source serial before writing either output and keeps date of birth and qualifying-exam percentage in the records. The Round 2 page omits those two fields from its visible table and cards.
+
+### Round 3 (merit list cum provisional allotment, as on 06.11.2026)
+
+Both Round 3 lists are produced by one fail-closed extractor and checked by an independent pdfplumber comparison of every field:
+
+```bash
+python scripts/convert_nursing_round3.py 285.pdf --course bsc \
+  --markdown source/nursing-round3-allotments-2026-27.md \
+  --json frontend/data/nursing-round3-allotments-2026-27.json
+python scripts/convert_nursing_round3.py 287.pdf --course msc \
+  --markdown source/msc-nursing-round3-allotments-2026-27.md \
+  --json frontend/data/msc-nursing-round3-allotments-2026-27.json
+
+python scripts/verify_nursing_round3_pdf.py 285.pdf frontend/data/nursing-round3-allotments-2026-27.json --course bsc
+python scripts/verify_nursing_round3_pdf.py 287.pdf frontend/data/msc-nursing-round3-allotments-2026-27.json --course msc
+```
+
+Selection uses the final Round 3 “Allotted Course” (B.Sc. Nursing exactly; M.Sc. any Nursing specialization). Candidates marked “Not Allotted” have no Round 3 course and are not listed. Remarks in the lists are Allotted, Upgraded and No Change. Both pages read the shared `frontend/js/allotments-round3.js`; set `data-show-personal-fields="false"` on the page's `<body>` to hide the qualifying % and date-of-birth columns (the M.Sc. page does this).

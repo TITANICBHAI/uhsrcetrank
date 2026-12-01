@@ -1,0 +1,25 @@
+/* Round 3 college browsers (B.Sc. and M.Sc. Nursing). Loaded after nursing-allotments.css. */
+.round3-allotment-table {
+  min-width: 0;
+  width: 100%;
+  table-layout: auto;
+}
+.round3-allotment-table th,
+.round3-allotment-table td {
+  padding: 8px 7px;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.round3-allotment-table .col-name { min-width: 140px; }
+.round3-allotment-table .col-pct { min-width: 78px; white-space: nowrap; }
+.round3-allotment-table .col-dob { min-width: 92px; white-space: nowrap; }
+.round3-allotment-table .col-inst { min-width: 190px; }
+.round3-allotment-table .col-course { min-width: 120px; }
+.round3-allotment-table .col-cat { min-width: 105px; }
+.round3-allotment-table .col-remark { min-width: 115px; }
+.round3-allotment-table .candidate-sub,
+.round3-allotment-table .remark-cell { white-space: normal; overflow-wrap: anywhere; }
+.round3-allotment-table .category-tag { white-space: normal; }
+.round3-record-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.round3-record-meta dd { overflow-wrap: anywhere; }
